@@ -46,7 +46,7 @@ const DATE_SCENARIOS = [
         prompt: "Hívd el egy közös edzésre a BGE konditerembe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott közösen edzeni a BGE konditerembe! 💪`,
         fallback: () => `Látom, formában vagy! Mit szólnál egy közös edzéshez a BGE konditeremben? 💪`
-    },
+    }, 
     {
         placeSummary: "meghívtad egy jó ebédre a BGE ebédlőbe",
         prompt: "Hívd meg egy ebédre a BGE ebédlőbe!",
@@ -742,9 +742,10 @@ async function generateGeminiReply(m) {
     if (isDecisionTurn && chosenDate) {
         directive = `DÖNTÉSI KÖR: Értékeld a partner eddigi stílusát!
 - Ha sértő, trágár, rasszista vagy bunkó volt, kezdd a válaszodat pontosan ezzel a címkével: [TILT] majd 1 mondatban küldd el és tiltsd le!
-- Ha kedves, szellemes vagy rendes volt, kezdd a válaszodat pontosan ezzel a címkével: [RANDI] majd hívd el randira ide: ${chosenDate.placeSummary} (1-2 laza mondatban)!`;
+- Ha kedves, szellemes vagy rendes volt, kezdd a válaszodat pontosan ezzel a címkével: [RANDI] majd 1-2 laza mondatban teljesítsd ezt: ${chosenDate.prompt} 
+(Ha a partner már javasolt egy másik helyszínt, röviden reagálhatsz arra is, miközben erre a helyszínre hívod el.)`;
     } else if (m.status === "date" && chosenDate) {
-        directive = `KONTEXTUS: Már elhívtad randira (${chosenDate.placeSummary}). Erre reagálj, ne találj ki új helyszínt.`;
+        directive = `KONTEXTUS: Már megbeszéltétek a randit (${chosenDate.placeSummary}). Erre reagálj, ne találj ki új helyszínt.`;
     } else if (m.userMsgCount >= 7) {
         directive = "FELADAT MOST: Köszönj el kedvesen 1-2 mondatban, mert most indulsz órát tartani.";
     } else {
