@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGE PSZK Tinder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- FELSŐ NAVIGÁCIÓ (3 FÜL) -->
+    <nav class="top-nav">
+        <button class="nav-tab active" id="tab-btn-swipe">🔥 Pörgetés</button>
+        <button class="nav-tab" id="tab-btn-likes">
+            💛 Lájkok <span class="badge-count gold-badge" id="likes-tab-count">0</span>
+        </button>
+        <button class="nav-tab" id="tab-btn-matches">
+            💬 Chat <span class="badge-count" id="match-count">0</span>
+        </button>
+    </nav>
+
+    <!-- 1. NÉZET: SWIPE -->
+    <main id="view-swipe" class="tab-view active">
+        <div id="swipe-area">
+            <div class="swipe-meta">
+                <span>BGE PSZK • Közelben</span>
+                <span class="counter-pill" id="counter">0 / 0</span>
+            </div>
+
+            <div class="card-container">
+                <div class="card" id="card">
+                    <div class="stamp smash" id="stamp-smash">SMASH</div>
+                    <div class="stamp pass" id="stamp-pass">PASS</div>
+                    <div class="stamp super" id="stamp-super">SUPER LIKE</div>
+                    <img id="card-img" src="" alt="Oktató profilképe">
+                    <div class="card-overlay">
+                        <div class="prof-name" id="card-name"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="action-btn btn-pass" id="btn-pass" title="Pass">✕</button>
+                <button class="action-btn btn-superlike" id="btn-superlike" title="Super Like (1 db - 100% Match)">★</button>
+                <button class="action-btn btn-smash" id="btn-smash" title="Smash">♥</button>
+            </div>
+            <div class="hint">Húzd balra/jobbra, vagy használd a ⬅️ ⬆️ ➡️ nyilakat</div>
+        </div>
+
+        <div class="empty-deck" id="empty-deck">
+            <h2>Elfogyott mindenki a környéken!</h2>
+            <p>Nézd meg a matcheidet a felső fülön, vagy keverd újra a paklit.</p>
+            <button class="primary-btn" id="btn-restart">Újra keverés</button>
+        </div>
+    </main>
+
+<!-- 2. LÁJKOK NÉZET (TINDER GOLD PARÓDIA + MEMÓRIA JÁTÉK) -->
+    <main id="view-likes" class="tab-view">
+        <div id="likes-you-box" class="likes-you-box">
+            <div class="likes-you-header">
+                <span class="likes-you-title">💛 <span id="likes-you-count">0</span> oktató már jobbra húzott</span>
+                <button id="btn-unlock-gold" class="gold-unlock-btn">PSZK Gold feloldása</button>
+            </div>
+            <p id="likes-you-sub" class="likes-you-sub">Oldd fel a PSZK Goldot egy gyors memóriajátékkal, hogy lásd, kik ők!</p>
+            
+            <!-- Normál homályos / feloldott rács -->
+            <div id="likes-you-grid" class="likes-you-grid"></div>
+
+            <!-- 4x4 Memória mini-játék (helyben nyílik meg animációval) -->
+            <div id="memory-game-box" class="memory-game-box">
+                <div class="memory-top-bar">
+                    <span class="memory-progress">Párok: <strong id="memory-pairs">0 / 8</strong></span>
+                    <button id="btn-quit-memory" class="memory-quit-btn">✕ Abbahagyom</button>
+                </div>
+                <div id="memory-grid" class="memory-grid"></div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 3. NÉZET: MATCHEK ÉS CHAT -->
+    <section id="view-matches" class="tab-view">
+        <div class="matches-list" id="matches-list"></div>
+
+        <div class="chat-box" id="chat-box">
+            <div class="chat-header">
+                <button class="chat-back-btn" id="btn-close-chat">←</button>
+                <img id="chat-img" src="" alt="Partner">
+                <div class="chat-prof-name" id="chat-name"></div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="typing-indicator" id="typing-indicator">éppen gépel...</div>
+
+            <div class="chat-input-bar">
+                <input type="text" id="chat-input" placeholder="Írj üzenetet..." autocomplete="off">
+                <button class="chat-send-btn" id="chat-send">Küldés</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- IT'S A MATCH FELUGRÓ ABLAK -->
+    <div class="match-modal" id="match-modal">
+        <div class="match-title">It's a Match!</div>
+        <p class="match-subtitle">Te és <strong id="modal-name"></strong> jobbra húztátok egymást!</p>
+        <img class="match-avatar" id="modal-img" src="" alt="Match">
+        <button class="primary-btn btn-modal-chat" id="btn-modal-chat">Üzenet írása</button>
+        <button class="primary-btn btn-modal-keep" id="btn-modal-keep">Pörgetés folytatása</button>
+    </div>
+
+    <script src="professors.js"></script>
+    <script src="app.js"></script>
+
+    <footer class="legal-disclaimer">
+        A szereplők kitalált alakok, mindennemű egyezés csupán a véletlen műve – millió majom gépelt végtelen sokáig, mire az oldal kódja véletlenszerűen létrejött. 
+        A válaszokat AI generálja, minden üzenet kitalált.
+    </footer>
+</body>
+</html>
