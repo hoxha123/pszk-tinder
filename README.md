@@ -9,6 +9,7 @@ Tinder-stílusú társkereső webalkalmazás a BGE PSZK oktatóival, beépített
 **PSZK Gold és Memóriajáték:** 4×4-es párosító memóriajáték a titkos lájkolók feloldásához.
 **AI Chat:** Valós idejű, személyiségre szabott beszélgetés Google Gemini API-val (Cloudflare Workers proxy-n keresztül), ahol az 5. üzenetnél a stílusodtól
  függően randira hívnak vagy letiltanak.
+ **Visual Novel élményű randi:** 8 egyedi egyetemi helyszínen játszódó, AI-vezérelt interaktív történet 3 jelenettel és dinamikus Vibe-pontozással.
 
 ## Technológiák
 * HTML5, CSS3, Vanilla JavaScript
