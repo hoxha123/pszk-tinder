@@ -208,6 +208,12 @@ function showVnEnding() {
 
     if (vnState.activeMatch && !vnState.activeMatch.dateCompleted) {
         vnState.activeMatch.dateCompleted = true;
+        vnState.activeMatch.dateResult = {
+            vibe: vnState.vibe,
+            tier: vnState.vibe >= 75 ? "good" : (vnState.vibe >= 40 ? "neutral" : "bad"),
+            title: result.title,
+            text: result.text
+        };
         vnState.activeMatch.messages.push({
             sender: "system",
             text: `🎭 Randi lezárult (${vnState.vibe}%): ${result.title}`
@@ -256,13 +262,19 @@ async function fetchVnScript(match, scenario) {
     const fn = getFirstName(match.prof.name);
     const subj = match.prof.subject || "közgazdaságtan";
 
-    const prompt = `Írj egy pontosan 3 jelenetes, vicces, flörtölős Visual Novel randi-forgatókönyvet magyarul!
-Szereplő: ${fn}, a BGE PSZK oktatója (tantárgy: ${subj}).
-Helyszín: ${scenario.title} (${scenario.placeSummary}).
-Szabályok:
-- Legyen vicces, egyetemi/BGE-s poénokkal fűszerezve.
-- A "scenes" tömbben PONTOSAN 3 jelenet legyen!
-- Minden jelenetben 3 válaszopció legyen: egy flörtölős (+20 vibeDelta), egy semleges/vicces (+5 vibeDelta), és egy kínos/kocka (-15 vibeDelta).
+    const prompt = `Írj egy pontosan 3 jelenetes, szórakoztató, flörtölős, könnyed Visual Novel randi-forgatókönyvet magyarul!
+SZEREPLŐK:
+- Oktató: ${fn} (a BGE PSZK egyik oktatója; háttérinfóként a szakterülete: ${subj}, de most NEM előadáson van!).
+- Partner: egy egyetemista hallgató.
+- Helyszín: ${scenario.title} (${scenario.placeSummary}).
+
+SZIGORÚ SZABÁLYOK:
+1. TILOS A SZAKMÁZÁS! ${fn} NE beszéljen a tantárgyáról (${subj}), ne hozzon szakmai példákat, szakkifejezéseket vagy tananyagot a randira! Legfeljebb 1 apró, vicces félmondatos utalás lehet az egész randi alatt, de a fókusz a valódi ismerkedésen, flörtölésen, humorn, zenén, kaján/pián, filmeken vagy a helyszín hangulatán legyen.
+2. ${fn} viselkedjen úgy, mint egy laza, sármos/bájos, humoros felnőtt egy igazi randin, aki élvezi a társaságot.
+3. A "scenes" tömbben PONTOSAN 3 jelenet legyen!
+4. Minden jelenetben 3 válaszopció legyen: egy bevállalós/flörtölős (+20 vibeDelta), egy humoros/laza (+5 vibeDelta), és egy kínos/bénább (-15 vibeDelta).
+5. Ne legyen benne klisés "kávézás" szöveg, ha nem kávézóban vannak.
+
 Válaszolj KIZÁRÓLAG érvényes JSON formátumban (semmi más szöveget ne írj köré), pontosan ezzel a szerkezettel:
 {
   "scenes": [
