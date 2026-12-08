@@ -20,7 +20,7 @@ const DATE_SCENARIOS = [
     {
         title: "Zugló Gyöngye",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_zuglo.jpg') center/cover no-repeat, radial-gradient(circle at top, #78350f, #1c1917)",
-        placeSummary: "meghívtad egy italra / sörre a legendás Zugló Gyöngye egyetemi sörözőbe",
+        placeSummary: "meghívtad egy sörre a BGE PSZK melletti hangulatos, kerthelyiséges kis egyetemi sörözőbe, a Zugló Gyöngyébe",
         prompt: "Hívd el a beszélgetőpartneredet egy sörre vagy fröccsre a Zugló Gyöngyébe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} meghívott a Zugló Gyöngyébe! 🍻`,
         fallback: () => `Tudod mit? Szimpatikus vagy! Ugorjunk be egy italra a Zugló Gyöngyébe! 🍻`
@@ -807,16 +807,16 @@ async function generateGeminiReply(m) {
         if (m.dateResult.tier === "good") {
             moodHint = "Szuperül sikerült a randi, nagyon bejött neked a partner, flörtölj vele lelkesen!";
         } else if (m.dateResult.tier === "neutral") {
-            moodHint = "Kellemes, haveri hangulatú volt a randi, de még nem volt meg az igazi szikra – legyél kedves, de kicsit visszafogottabb.";
+            moodHint = "Kellemes, haveri hangulatú volt a randi, de NEM volt meg az igazi szikra – legyél kedves, de tartsd a távolságot, és NE flörtölj vele!";
         } else {
-            moodHint = "Eléggé kínosan sikerült a randi, csalódott vagy picit fagyos vagy emiatt.";
+            moodHint = "KATASZTROFÁLISAN ÉS KÍNOSAN SIKERÜLT A RANDI! Csalódott, kiábrándult és távolságtartó vagy. Egyáltalán NE flörtölj és NE dicsérd a randit – nyugodtan tedd szóvá, hogy mennyire kellemetlen vagy félresikerült volt a találkozó!";
         }
 
         directive = `KONTEXTUS: MÁR TÚL VAGYTOK A RANDIN!
 - Helyszín: ${chosenDate.title} (${chosenDate.placeSummary}).
 - Eredmény: ${m.dateResult.vibe}% (${m.dateResult.title} – "${m.dateResult.text}").
 - Hangulatod: ${moodHint}
-Reagálj arra, hogy már megtörtént a randi, és ne úgy beszélj róla, mintha még csak ezután lenne!${farewellNote}`;
+Reagálj arra, hogy már megtörtént a randi, és pontosan a fenti hangulatodnak megfelelően viselkedj!${farewellNote}`;
     } else if (m.hasDate && chosenDate) {
         directive = `KONTEXTUS: Már megbeszéltétek a randit (${chosenDate.placeSummary}), de még nem történt meg. Erre reagálj, ne találj ki új helyszínt.${farewellNote}`;
     } else if (m.userMsgCount >= 7) {
@@ -825,9 +825,13 @@ Reagálj arra, hogy már megtörtént a randi, és ne úgy beszélj róla, minth
         directive = "Ha a partner sértő, trágár vagy rasszista, kezdd a választ a [TILT] címkével és csípősen utasítsd el 1 mondatban!";
     }
 
+    const toneRule = (m.dateCompleted && m.dateResult?.tier === "bad")
+        ? "1. Választékos, természetes magyarsággal, de a balul elsült randi miatt kissé kiábrándult, hűvös és ironikus hangnemben írj."
+        : "1. Választékos, természetes magyarsággal, magabiztos, szellemes és flörtölős felnőttként írj.";
+
     const systemPrompt = `Te ${fn} vagy, a BGE PSZK egyik oktatója (szakterületed: ${subj}). Egy Tinder-szerű appon csetelsz egy hallgatóval.
 SZABÁLYOK:
-1. Választékos, természetes magyarsággal, magabiztos, szellemes és flörtölős felnőttként írj.
+${toneRule}
 2. Csak ritkán utalj a tantárgyadra (${subj}), inkább hétköznapi dolgokról, zenéről, sorozatokról vagy a BGE-s életről beszélgess.
 3. Mindig teljes, lezárt mondatokkal válaszolj, MAXIMUM 1-2 rövid mondatban!
 4. Ne vidd túlzásba a "kávé", "kávézás" vagy "kávézó" szavak említését!

@@ -8,16 +8,65 @@ const vnState = {
     sceneIndex: 0,
     vibe: 50,
     selectedChoice: null,
-    phase: "idle" // "loading" | "dialogue" | "choices" | "player_line" | "reaction" | "ending"
+    phase: "idle", // "loading" | "dialogue" | "choices" | "player_line" | "reaction" | "ending"
+    typewriterTimer: null,
+    fullText: "",
+    isTyping: false
 };
 
 document.addEventListener("DOMContentLoaded", () => {
     const quitBtn = document.getElementById("btn-quit-vn");
     const dialogueArea = document.getElementById("vn-dialogue-area");
+    const muteBtn = document.getElementById("btn-vn-mute");
 
     if (quitBtn) quitBtn.addEventListener("click", closeVisualNovelDate);
     if (dialogueArea) dialogueArea.addEventListener("click", handleVnBoxClick);
+    if (muteBtn) {
+        muteBtn.addEventListener("click", () => {
+            const bgm = document.getElementById("vn-bgm");
+            if (!bgm) return;
+            bgm.muted = !bgm.muted;
+            muteBtn.textContent = bgm.muted ? "🔇" : "🔊";
+        });
+    }
 });
+
+// ============================================================================
+// 0. TYPEWRITER (ÍRÓGÉP) EFFEKT
+// ============================================================================
+function typeVnText(text, showArrowAfter = true) {
+    clearInterval(vnState.typewriterTimer);
+    const textEl = document.getElementById("vn-text");
+    const arrowEl = document.getElementById("vn-next-arrow");
+
+    vnState.fullText = String(text || "");
+    vnState.isTyping = true;
+
+    if (textEl) textEl.textContent = "";
+    if (arrowEl) arrowEl.style.display = "none";
+
+    let idx = 0;
+    vnState.typewriterTimer = setInterval(() => {
+        idx++;
+        if (textEl) textEl.textContent = vnState.fullText.slice(0, idx);
+
+        if (idx >= vnState.fullText.length) {
+            finishVnTyping(showArrowAfter);
+        }
+    }, 22);
+}
+
+function finishVnTyping(showArrowAfter = true) {
+    clearInterval(vnState.typewriterTimer);
+    vnState.typewriterTimer = null;
+    vnState.isTyping = false;
+
+    const textEl = document.getElementById("vn-text");
+    const arrowEl = document.getElementById("vn-next-arrow");
+
+    if (textEl) textEl.textContent = vnState.fullText;
+    if (arrowEl && showArrowAfter) arrowEl.style.display = "block";
+}
 
 // ============================================================================
 // 1. INDÍTÁS ÉS BEZÁRÁS
@@ -29,11 +78,13 @@ async function startVisualNovelDate(matchId) {
     const vnView = document.getElementById("view-date");
     if (!vnView) return;
 
+    clearInterval(vnState.typewriterTimer);
     vnState.activeMatch = match;
     vnState.sceneIndex = 0;
     vnState.vibe = 50;
     vnState.selectedChoice = null;
     vnState.phase = "loading";
+    vnState.isTyping = false;
 
     const fn = getFirstName(match.prof.name);
     const scenario = DATE_SCENARIOS[match.dateScenarioIndex || 0];
@@ -50,9 +101,21 @@ async function startVisualNovelDate(matchId) {
     bgEl.style.backgroundImage = "none";
     bgEl.style.background = scenario.bgStyle || "radial-gradient(circle at top, #1e3a8a, #0f172a)";
 
-    // Ha van kivágott hátterű vnSprite, azt használja, különben a sima profilképet
+    const spriteWrap = document.getElementById("vn-sprite-wrap");
+    if (spriteWrap) {
+        spriteWrap.classList.remove("vn-zoom-in", "vn-zoom-out", "vn-bounce", "vn-shake");
+    }
+
     const spriteEl = document.getElementById("vn-sprite");
     spriteEl.src = getSafeAvatar(match.prof.vnSprite || match.prof.image);
+
+    // Háttérzene elindítása
+    const bgm = document.getElementById("vn-bgm");
+    if (bgm) {
+        bgm.volume = 0.28;
+        bgm.currentTime = 0;
+        bgm.play().catch(() => {});
+    }
 
     updateVnVibe(0);
     vnView.classList.remove("hidden");
@@ -62,8 +125,21 @@ async function startVisualNovelDate(matchId) {
 }
 
 function closeVisualNovelDate() {
+    clearInterval(vnState.typewriterTimer);
+    vnState.isTyping = false;
+
+    // Háttérzene leállítása
+    const bgm = document.getElementById("vn-bgm");
+    if (bgm) {
+        bgm.pause();
+        bgm.currentTime = 0;
+    }
+
     const vnView = document.getElementById("view-date");
-    if (vnView) vnView.classList.add("hidden");
+    if (vnView) {
+        vnView.classList.add("hidden");
+        vnView.classList.remove("mood-romantic", "mood-cold", "vn-screen-shake");
+    }
     vnState.phase = "idle";
 
     if (vnState.activeMatch && state.activeMatchId === vnState.activeMatch.id) {
@@ -80,11 +156,11 @@ function setVnSpeaker(name, isPlayer = false) {
     if (isPlayer) {
         speakerBox.style.borderColor = "#f472b6";
         speakerBox.style.background = "linear-gradient(180deg, rgba(131, 24, 67, 0.85), rgba(80, 7, 36, 0.9))";
-        if (spriteWrap) spriteWrap.style.filter = "brightness(0.75)";
+        if (spriteWrap) spriteWrap.classList.add("vn-dimmed");
     } else {
         speakerBox.style.borderColor = "rgba(186, 230, 253, 0.7)";
         speakerBox.style.background = "linear-gradient(180deg, rgba(30, 58, 75, 0.78), rgba(15, 35, 48, 0.85))";
-        if (spriteWrap) spriteWrap.style.filter = "brightness(1)";
+        if (spriteWrap) spriteWrap.classList.remove("vn-dimmed");
     }
 }
 
@@ -96,17 +172,28 @@ function renderVnScene() {
     const total = vnState.script.scenes.length;
     const fn = getFirstName(vnState.activeMatch.prof.name);
 
+    const spriteWrap = document.getElementById("vn-sprite-wrap");
+    if (spriteWrap) {
+        spriteWrap.classList.remove("vn-zoom-in", "vn-zoom-out", "vn-bounce", "vn-shake");
+    }
+
     vnState.phase = "dialogue";
     setVnSpeaker(fn, false);
     document.getElementById("vn-scene-badge").textContent = `${vnState.sceneIndex + 1} / ${total}`;
     document.getElementById("vn-narration").textContent = scene.narration;
-    document.getElementById("vn-text").textContent = scene.dialogue;
     document.getElementById("vn-choices").classList.add("hidden");
-    document.getElementById("vn-next-arrow").style.display = "block";
+
+    typeVnText(scene.dialogue, true);
 }
 
 function handleVnBoxClick() {
     if (vnState.phase === "loading" || vnState.phase === "choices") return;
+
+    // Ha még folyik a betűről betűre írás, kattintásra azonnal megjelenik a teljes mondat!
+    if (vnState.isTyping) {
+        finishVnTyping(true);
+        return;
+    }
 
     if (vnState.phase === "dialogue") {
         showVnChoices();
@@ -131,7 +218,6 @@ function showVnChoices() {
     vnState.phase = "choices";
     document.getElementById("vn-next-arrow").style.display = "none";
 
-    // Mindig összekeverjük a 3 válaszlehetőséget!
     const shuffledChoices = shuffle(scene.choices);
 
     choicesBox.innerHTML = shuffledChoices.map((ch, idx) => `
@@ -157,11 +243,10 @@ function handleVnChoiceSelect(choice) {
     vnState.phase = "player_line";
 
     document.getElementById("vn-choices").classList.add("hidden");
-    document.getElementById("vn-next-arrow").style.display = "block";
 
     setVnSpeaker("Te", true);
     document.getElementById("vn-narration").textContent = "A te válaszod:";
-    document.getElementById("vn-text").textContent = choice.text;
+    typeVnText(choice.text, true);
 }
 
 // 2. lépés: Kattintásra jön az oktató reakciója és a Vibe változás
@@ -179,7 +264,8 @@ function showProfReaction() {
     document.getElementById("vn-narration").textContent = delta > 0
         ? "✨ Ez betalált!"
         : (delta < 0 ? "❄️ Kicsit fagyos lett a levegő..." : "🤔 Érdekes reakció...");
-    document.getElementById("vn-text").textContent = choice.reaction;
+
+    typeVnText(choice.reaction, true);
 }
 
 function showVnEnding() {
@@ -203,8 +289,7 @@ function showVnEnding() {
 
     document.getElementById("vn-scene-badge").textContent = `VÉGE (${vnState.vibe}%)`;
     document.getElementById("vn-narration").textContent = `🏆 EREDMÉNY: ${result.title}`;
-    document.getElementById("vn-text").textContent = `${result.text} (Kattints a dobozra a visszatéréshez!)`;
-    document.getElementById("vn-next-arrow").style.display = "block";
+    typeVnText(`${result.text} (Kattints a dobozra a visszatéréshez!)`, true);
 
     if (vnState.activeMatch && !vnState.activeMatch.dateCompleted) {
         vnState.activeMatch.dateCompleted = true;
@@ -222,37 +307,53 @@ function showVnEnding() {
 }
 
 // ============================================================================
-// 3. VIBE-MÉRŐ ÉS KARAKTER ANIMÁCIÓK
+// 3. VIBE-MÉRŐ, HANGULAT-SZŰRŐK ÉS KARAKTER ANIMÁCIÓK
 // ============================================================================
 function updateVnVibe(delta) {
     vnState.vibe = Math.max(0, Math.min(100, vnState.vibe + delta));
     const fill = document.getElementById("vn-vibe-fill");
     if (fill) fill.style.width = `${vnState.vibe}%`;
+
+    const vnView = document.getElementById("view-date");
+    if (!vnView) return;
+
+    vnView.classList.remove("mood-romantic", "mood-cold");
+    if (vnState.vibe >= 75) {
+        vnView.classList.add("mood-romantic");
+    } else if (vnState.vibe < 30) {
+        vnView.classList.add("mood-cold");
+    }
 }
 
 function triggerSpriteReaction(delta) {
+    const vnView = document.getElementById("view-date");
     const wrap = document.getElementById("vn-sprite-wrap");
     const emote = document.getElementById("vn-emote");
     if (!wrap || !emote) return;
 
-    wrap.classList.remove("vn-bounce", "vn-shake");
+    wrap.classList.remove("vn-bounce", "vn-shake", "vn-zoom-in", "vn-zoom-out");
+    if (vnView) vnView.classList.remove("vn-screen-shake");
     void wrap.offsetWidth;
 
     if (delta > 10) {
-        wrap.classList.add("vn-bounce");
+        wrap.classList.add("vn-zoom-in", "vn-bounce");
         emote.textContent = "💖";
     } else if (delta > 0) {
-        wrap.classList.add("vn-bounce");
+        wrap.classList.add("vn-zoom-in");
         emote.textContent = "😊";
     } else if (delta < 0) {
-        wrap.classList.add("vn-shake");
+        wrap.classList.add("vn-zoom-out", "vn-shake");
+        if (vnView) vnView.classList.add("vn-screen-shake");
         emote.textContent = "💦";
     } else {
         emote.textContent = "💬";
     }
 
     emote.classList.add("show");
-    setTimeout(() => emote.classList.remove("show"), 1600);
+    setTimeout(() => {
+        emote.classList.remove("show");
+        if (vnView) vnView.classList.remove("vn-screen-shake");
+    }, 1600);
 }
 
 // ============================================================================

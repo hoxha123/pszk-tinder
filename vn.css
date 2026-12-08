@@ -23,8 +23,55 @@
     background-size: cover;
     background-position: center;
     filter: brightness(0.85);
-    transition: background-image 0.6s ease;
+    transition: background-image 0.6s ease, filter 0.8s ease, transform 0.8s ease;
     z-index: 1;
+}
+
+/* Romantikus hangulat-szűrő (75%+ Vibe) */
+.vn-container.mood-romantic::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    box-shadow: inset 0 0 95px rgba(244, 114, 182, 0.55), inset 0 0 40px rgba(251, 191, 36, 0.35);
+    animation: romanticPulse 3s ease-in-out infinite alternate;
+}
+
+.vn-container.mood-romantic .vn-bg {
+    filter: saturate(1.22) brightness(1.04) sepia(0.08);
+}
+
+@keyframes romanticPulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+/* Fagyos, hűvös hangulat-szűrő (30% alatti Vibe) */
+.vn-container.mood-cold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    box-shadow: inset 0 0 110px rgba(56, 189, 248, 0.45), inset 0 0 45px rgba(15, 23, 42, 0.85);
+}
+
+.vn-container.mood-cold .vn-bg {
+    filter: saturate(0.45) brightness(0.8) hue-rotate(15deg);
+}
+
+/* Kínos válasznál képernyő-remegés */
+.vn-container.vn-screen-shake {
+    animation: vnScreenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes vnScreenShake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20% { transform: translate3d(-6px, 2px, 0); }
+    40% { transform: translate3d(6px, -2px, 0); }
+    60% { transform: translate3d(-4px, 1px, 0); }
+    80% { transform: translate3d(4px, -1px, 0); }
 }
 
 /* 2. Felső HUD */
@@ -116,8 +163,23 @@
     position: relative;
     display: flex;
     align-items: flex-end;
-    transition: transform 0.3s ease;
-    margin-bottom: -15px; /* Kissé benyúlik a szövegdoboz mögé, mint a képen */
+    transform-origin: center bottom;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    margin-bottom: -15px; /* Kissé benyúlik a szövegdoboz mögé */
+}
+
+.vn-sprite-wrap.vn-dimmed {
+    filter: brightness(0.75);
+}
+
+.vn-sprite-wrap.vn-zoom-in {
+    transform: scale(1.07);
+    filter: brightness(1.05) saturate(1.1);
+}
+
+.vn-sprite-wrap.vn-zoom-out {
+    transform: scale(0.94);
+    filter: saturate(0.65) brightness(0.88);
 }
 
 .vn-sprite-wrap img {
@@ -125,7 +187,7 @@
     max-width: 85vw;
     object-fit: contain;
     filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.55));
-    border-radius: 24px 24px 0 0; /* Ha nem átlátszó PNG a kép, így is esztétikus */
+    border-radius: 24px 24px 0 0;
 }
 
 /* Reakció ikon (anime-effekt) */
@@ -144,18 +206,18 @@
     transform: scale(1.15);
 }
 
-/* Karakter animációk */
-.vn-bounce { animation: vnBounce 0.45s ease; }
-.vn-shake { animation: vnShake 0.4s ease; }
+/* Karakter animációk (megtartva a zoom méretet!) */
+.vn-bounce { animation: vnBounceZoom 0.45s ease; }
+.vn-shake { animation: vnShakeZoom 0.4s ease; }
 
-@keyframes vnBounce {
-    0%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-18px); }
+@keyframes vnBounceZoom {
+    0%, 100% { transform: scale(1.07) translateY(0); }
+    40% { transform: scale(1.07) translateY(-16px); }
 }
-@keyframes vnShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-12px); }
-    75% { transform: translateX(12px); }
+@keyframes vnShakeZoom {
+    0%, 100% { transform: scale(0.94) translateX(0); }
+    25% { transform: scale(0.94) translateX(-12px); }
+    75% { transform: scale(0.94) translateX(12px); }
 }
 
 /* 4. Középső választógombok */
@@ -196,7 +258,7 @@
     box-shadow: 0 0 22px rgba(103, 232, 249, 0.6);
 }
 
-/* 5. Alsó üveghatású párbeszéd-doboz (A referencia kép alapján) */
+/* 5. Alsó üveghatású párbeszéd-doboz */
 .vn-dialogue-area {
     position: relative;
     z-index: 6;
@@ -206,7 +268,7 @@
     cursor: pointer;
 }
 
-/* Névcímke (mint a "Takuya" doboz a képen) */
+/* Névcímke */
 .vn-speaker-box {
     display: inline-block;
     min-width: 140px;
