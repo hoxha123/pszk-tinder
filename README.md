@@ -2,7 +2,7 @@
 
 Tinder-stílusú társkereső webalkalmazás a BGE PSZK oktatóival, beépített AI-alapú chat-szimulációval.
 
-**Próbáld ki élőben:** [https://szuper00.github.io/pszk-tinder/](https://szuper00.github.io/pszk-tinder/)
+**Próbáld ki élőben:** [https://xoxha123.github.io/pszk-tinder/](https://xoxha123.github.io/pszk-tinder/)
 
 ## Funkciók
 **Pörgetés (Swipe):** Jobbra/balra húzás, billentyűzet-támogatás és munkamenetenként 1 ingyenes **Super Like**.

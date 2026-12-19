@@ -114,7 +114,7 @@
         <!-- 1. Teljes képernyős háttér -->
         <div id="vn-bg" class="vn-bg"></div>
 
-        <!-- 2. Felső HUD (Helyszín, Vibe-mérő, Kilépés) -->
+        <!-- 2. Felső HUD (Helyszín, Vibe-mérő, Zene + Kilépés) -->
         <div class="vn-hud">
             <div class="vn-location">
                 <span id="vn-scene-badge">1 / 3</span>
@@ -128,7 +128,10 @@
                 </div>
             </div>
 
-            <button id="btn-quit-vn" class="vn-close-btn" title="Kilépés a randiból">✕</button>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button id="btn-vn-mute" class="vn-close-btn" title="Zene némítása">🔊</button>
+                <button id="btn-quit-vn" class="vn-close-btn" title="Kilépés a randiból">✕</button>
+            </div>
         </div>
 
         <!-- 3. Karakter réteg (Sprite + Anime reakció ikon) -->
@@ -153,6 +156,7 @@
                 <span id="vn-next-arrow" class="vn-next-arrow">▼</span>
             </div>
         </div>
+        <audio id="vn-bgm" src="audio/vn_music.mp3" loop preload="none"></audio>
     </div>
 
     <footer class="legal-disclaimer">
