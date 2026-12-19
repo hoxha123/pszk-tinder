@@ -467,20 +467,20 @@ function buildFallbackVnScript(fn, subj, scenario) {
                         reaction: "Na ez a beszéd! Ma este szigorúan tilos minden szakmai téma."
                     },
                     {
-                        text: "Épp időben jöttem, mint egy reggel 8-as katalógusos órára!",
+                        text: "Épp időben jöttem, mint egy reggel 8-as vizsgára!",
                         vibeDelta: 5,
                         reaction: "Haha, ezt a lelkesedést a félév végén is szívesen látom majd!"
                     },
                     {
-                        text: `Igazából hoztam magammal a ${subj} jegyzeteimet, átnézzük?`,
+                        text: `Igazából hoztam magammal a jegyzeteimet, átnézzük?`,
                         vibeDelta: -15,
-                        reaction: "Ugye most csak viccelsz?! Tedd el azt a mappát azonnal!"
+                        reaction: "Ugye most csak viccelsz?! Tedd el azokat azonnal!"
                     }
                 ]
             },
             {
                 narration: "A beszélgetés közepén váratlanul felbukkan két csoporttársad az ajtóban.",
-                dialogue: `Hopplá, ott a fél évfolyamod! Most mi legyen, elrejtőzünk vagy felvállaljuk?`,
+                dialogue: `Hoppá, ott jön a fél évfolyamod! Most mi legyen, elrejtőzünk vagy felvállaljuk?`,
                 choices: [
                     {
                         text: "Hadd nézzenek, legalább tudják, kinek lesz megajánlott ötöse! 😎",
@@ -493,14 +493,14 @@ function buildFallbackVnScript(fn, subj, scenario) {
                         reaction: "Klasszikus trükk, de szerintem nem vették be!"
                     },
                     {
-                        text: "Bocsi, gyorsan elbújok az asztal alá!",
+                        text: "Bocsi, gyorsan elbújok valahova!",
                         vibeDelta: -15,
                         reaction: "Komolyan?! Ennyire azért nem ciki velem mutatkozni..."
                     }
                 ]
             },
             {
-                narration: "Az este lassan a végéhez ér, már csak ti ketten maradtatok az asztalnál.",
+                narration: "Az este lassan a végéhez ér, már csak ti ketten maradtatok.",
                 dialogue: `Bevallom, sokkal jobban éreztem magam, mint egy tanszéki értekezleten. Mit mondasz búcsúzóul?`,
                 choices: [
                     {
