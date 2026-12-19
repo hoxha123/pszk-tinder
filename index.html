@@ -6,6 +6,7 @@
     <title>BGE PSZK Tinder</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="vn.css">
 </head>
 <body>
 
@@ -55,7 +56,7 @@
         </div>
     </main>
 
-<!-- 2. LÁJKOK NÉZET (TINDER GOLD PARÓDIA + MEMÓRIA JÁTÉK) -->
+    <!-- 2. LÁJKOK NÉZET (TINDER GOLD PARÓDIA + MEMÓRIA JÁTÉK) -->
     <main id="view-likes" class="tab-view">
         <div id="likes-you-box" class="likes-you-box">
             <div class="likes-you-header">
@@ -108,12 +109,59 @@
         <button class="primary-btn btn-modal-keep" id="btn-modal-keep">Pörgetés folytatása</button>
     </div>
 
-    <script src="professors.js"></script>
-    <script src="app.js"></script>
+    <!-- VISUAL NOVEL -->
+    <div id="view-date" class="vn-container hidden">
+        <!-- 1. Teljes képernyős háttér -->
+        <div id="vn-bg" class="vn-bg"></div>
+
+        <!-- 2. Felső HUD (Helyszín, Vibe-mérő, Kilépés) -->
+        <div class="vn-hud">
+            <div class="vn-location">
+                <span id="vn-scene-badge">1 / 3</span>
+                <span id="vn-location-name">Zugló Gyöngye</span>
+            </div>
+            
+            <div class="vn-vibe-wrapper" title="Randi hangulat">
+                <span class="vn-vibe-icon">💖</span>
+                <div class="vn-vibe-bar">
+                    <div id="vn-vibe-fill" class="vn-vibe-fill" style="width: 50%;"></div>
+                </div>
+            </div>
+
+            <button id="btn-quit-vn" class="vn-close-btn" title="Kilépés a randiból">✕</button>
+        </div>
+
+        <!-- 3. Karakter réteg (Sprite + Anime reakció ikon) -->
+        <div class="vn-stage">
+            <div id="vn-sprite-wrap" class="vn-sprite-wrap">
+                <img id="vn-sprite" src="" alt="Oktató">
+                <div id="vn-emote" class="vn-emote"></div>
+            </div>
+        </div>
+
+        <!-- 4. Középső választógombok (Döntési pontnál úsznak fel) -->
+        <div id="vn-choices" class="vn-choices hidden">
+            <!-- JS tölti fel 3 gombbal -->
+        </div>
+
+        <!-- 5. Alsó üveghatású párbeszéd-doboz -->
+        <div id="vn-dialogue-area" class="vn-dialogue-area">
+            <div id="vn-speaker-box" class="vn-speaker-box">Péter</div>
+            <div id="vn-textbox" class="vn-textbox">
+                <p id="vn-narration" class="vn-narration">Leültök a sarokasztalhoz, a csapos gyanúsan méreget titeket.</p>
+                <p id="vn-text" class="vn-text">Őszintén! Az előbb még itt volt a fröccsöm... Higgy nekem!</p>
+                <span id="vn-next-arrow" class="vn-next-arrow">▼</span>
+            </div>
+        </div>
+    </div>
 
     <footer class="legal-disclaimer">
         A szereplők kitalált alakok, mindennemű egyezés csupán a véletlen műve – millió majom gépelt végtelen sokáig, mire az oldal kódja véletlenszerűen létrejött. 
         A válaszokat AI generálja, minden üzenet kitalált.
     </footer>
+
+    <script src="professors.js"></script>
+    <script src="app.js"></script>
+    <script src="vn.js"></script>
 </body>
 </html>

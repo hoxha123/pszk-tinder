@@ -18,58 +18,68 @@ const BLOCK_REASONS = [
 
 const DATE_SCENARIOS = [
     {
-        placeSummary: "meghívtad egy italra / sörre a legendás Zugló Gyöngyébe",
+        title: "Zugló Gyöngye",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_zuglo.jpg') center/cover no-repeat, radial-gradient(circle at top, #78350f, #1c1917)",
+        placeSummary: "meghívtad egy italra / sörre a legendás Zugló Gyöngye egyetemi sörözőbe",
         prompt: "Hívd el a beszélgetőpartneredet egy sörre vagy fröccsre a Zugló Gyöngyébe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} meghívott a Zugló Gyöngyébe! 🍻`,
         fallback: () => `Tudod mit? Szimpatikus vagy! Ugorjunk be egy italra a Zugló Gyöngyébe! 🍻`
     },
     {
+        title: "Örs vezér téri IKEA",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_ikea.jpg') center/cover no-repeat, radial-gradient(circle at top, #1d4ed8, #1e293b)",
         placeSummary: "elhívtad az Örs vezér téri IKEA-ba svéd húsgolyózni",
         prompt: "Hívd el az Örs vezér téri IKEA-ba svéd húsgolyózni!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott az Örs vezér téri IKEA-ba! 🛋️`,
         fallback: () => `Mit szólnál egy IKEA-randihoz az Örsön? A svéd húsgolyóra a vendégem vagy! 🛋️`
     },
     {
+        title: "Aréna Pláza Mozi",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_arena.jpg') center/cover no-repeat, radial-gradient(circle at top, #7f1d1d, #09090b)",
         placeSummary: "elhívtad egy esti mozizásra az Aréna Plázába",
         prompt: "Hívd el egy esti mozizásra az Aréna Plázába!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott mozizni az Aréna Plázába! 🎬`,
         fallback: () => `Bejössz nekem! Mit szólnál egy esti mozihoz az Aréna Plázában? 🎬`
     },
     {
+        title: "Üres V. előadó",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_eloado.jpg') center/cover no-repeat, radial-gradient(circle at top, #312e81, #0f172a)",
         placeSummary: "randira hívtad az üres V. előadóba az utolsó óra után",
         prompt: "Hívd el egy privát randira az üres V. előadóba az utolsó óra után!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} randira hívott az V. előadóba! 🏛️`,
         fallback: () => `Ha kiürült az V. előadó az utolsó óra után, maradj ott... van mit megbeszélnünk! 😉`
     },
     {
+        title: "BGE Konditerem",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_kondi.jpg') center/cover no-repeat, radial-gradient(circle at top, #065f46, #0f172a)",
         placeSummary: "elhívtad egy közös edzésre a BGE konditerembe",
         prompt: "Hívd el egy közös edzésre a BGE konditerembe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott közösen edzeni a BGE konditerembe! 💪`,
         fallback: () => `Látom, formában vagy! Mit szólnál egy közös edzéshez a BGE konditeremben? 💪`
-    },
+    }, 
     {
+        title: "BGE Ebédlő",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_ebedlo.jpg') center/cover no-repeat, radial-gradient(circle at top, #9a3412, #1c1917)",
         placeSummary: "meghívtad egy jó ebédre a BGE ebédlőbe",
         prompt: "Hívd meg egy ebédre a BGE ebédlőbe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} meghívott ebédelni a BGE ebédlőbe! 🍽️`,
         fallback: () => `Holnap délben a vendégem vagy egy jó menüre a BGE ebédlőben! 🍽️`
     },
     {
+        title: "BGE Könyvtár hátsó sor",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_konyvtar.jpg') center/cover no-repeat, radial-gradient(circle at top, #4c1d95, #0f172a)",
         placeSummary: "elhívtad a BGE könyvtár hátsó polcaihoz közösen tanulni és flörtölni",
         prompt: "Hívd el a BGE könyvtár hátsó polcaihoz 'közösen tanulni'!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott a BGE könyvtár hátsó polcaihoz! 📚`,
         fallback: () => `Találkozzunk a BGE könyvtár leghátsó polcsoránál... ígérem, nem csak tanulni fogunk! 📚`
     },
     {
-        placeSummary: "megígérted a titkos összenézést és flörtöt a következő órán",
-        prompt: "Ígérd meg neki, hogy ha a következő órádon az első sorba ül, végig titokban össze fogtok nézni és flörtölni!",
-        banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} megígérte a titkos flörtöt a következő órán! 😉`,
-        fallback: () => `Áll az alku! A következő órán ülj az első sorba, és meglátjuk, ki bírja ki nevetés nélkül... 😉`
-    },
-    {
-        placeSummary: "elhívtad egy kávéra a BGE büfébe két óra között",
-        prompt: "Hívd el egy kávéra a BGE büfébe két óra között!",
-        banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott a BGE büfébe! ☕`,
-        fallback: () => `Szimpatikus vagy! Igyunk meg egy kávét a BGE büfében két óra között! ☕`
+        title: "BGE Büfé",
+        bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_bufe.jpg') center/cover no-repeat, radial-gradient(circle at top, #3f6212, #18181b)",
+        placeSummary: "elhívtad egy gyors harapnivalóra és üdítőre a BGE büfébe két óra között",
+        prompt: "Hívd el egy melegszendvicsre és üdítőre a BGE büfébe két óra között!",
+        banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott a BGE büfébe! 🥪`,
+        fallback: () => `Szimpatikus vagy! Ugorjunk le a BGE büfébe két óra között egy gyors szendvicsre! 🥪`
     }
 ];
 
@@ -135,6 +145,10 @@ function escapeHTML(str) {
         .replace(/'/g, "&#039;");
 }
 
+function getProfId(prof) {
+    return String(prof.id ?? prof.name);
+}
+
 function getFirstName(fullName) {
     if (!fullName) return "Oktató";
     const cleaned = fullName.replace(/^(Dr\.|Prof\.|dr\.|prof\.)\s*/gi, "").trim();
@@ -196,7 +210,9 @@ function bindEvents() {
     document.addEventListener("keydown", (e) => {
         const isSwipeActive = dom["view-swipe"].classList.contains("active");
         const isModalOpen = dom["match-modal"].classList.contains("active");
-        if (!isSwipeActive || isModalOpen) return;
+        const vnEl = document.getElementById("view-date");
+        const isVnOpen = vnEl && !vnEl.classList.contains("hidden");
+        if (!isSwipeActive || isModalOpen || isVnOpen) return;
 
         if (e.key === "ArrowLeft") makeChoice("pass");
         if (e.key === "ArrowRight") makeChoice("smash");
@@ -223,7 +239,7 @@ function switchTab(tab) {
 }
 
 // ============================================================================
-// 5. JÁTÉKMENET ÉS KÁRTYAKEZELÉS
+// 5. JÁTÉKMENET ÉS KÁRTYAKEZELÉS (ID ALAPÚ)
 // ============================================================================
 function initGame() {
     if (typeof professors === "undefined" || !Array.isArray(professors)) {
@@ -237,8 +253,8 @@ function initGame() {
     state.isGoldUnlocked = false;
     state.memory.active = false;
 
-    const alreadyMatchedNames = new Set(state.matches.map(m => m.prof.name));
-    const candidates = state.deck.filter(p => !alreadyMatchedNames.has(p.name));
+    const alreadyMatchedIds = new Set(state.matches.map(m => getProfId(m.prof)));
+    const candidates = state.deck.filter(p => !alreadyMatchedIds.has(getProfId(p)));
     const randomLikesCount = Math.floor(Math.random() * (MAX_INITIAL_LIKES - MIN_INITIAL_LIKES + 1)) + MIN_INITIAL_LIKES;
     state.preLikedProfs = shuffle(candidates).slice(0, randomLikesCount);
 
@@ -251,7 +267,7 @@ function initGame() {
 }
 
 // ============================================================================
-// 5/B. LÁJKOK ÉS 4x4 MEMÓRIA MINI-JÁTÉK
+// 5/B. LÁJKOK ÉS 4x4 MEMÓRIA MINI-JÁTÉK (ID ALAPÚ)
 // ============================================================================
 function startMemoryGame() {
     if (state.isGoldUnlocked || state.memory.active) return;
@@ -260,7 +276,7 @@ function startMemoryGame() {
     const selectedEight = shuffle(validProfs).slice(0, 8);
     const pairedDeck = shuffle([...selectedEight, ...selectedEight]).map((prof, idx) => ({
         index: idx,
-        pairId: prof.name,
+        pairId: getProfId(prof),
         prof
     }));
 
@@ -476,6 +492,7 @@ function makeChoice(action) {
     if (action === "super" && state.superLikesLeft <= 0) return;
 
     const prof = state.deck[state.currentIndex];
+    const profId = getProfId(prof);
     const card = dom["card"];
 
     card.classList.remove("dragging");
@@ -491,9 +508,9 @@ function makeChoice(action) {
 
     state.currentIndex++;
 
-    const wasPreLiked = state.preLikedProfs.some(p => p.name === prof.name);
+    const wasPreLiked = state.preLikedProfs.some(p => getProfId(p) === profId);
     if (wasPreLiked) {
-        state.preLikedProfs = state.preLikedProfs.filter(p => p.name !== prof.name);
+        state.preLikedProfs = state.preLikedProfs.filter(p => getProfId(p) !== profId);
         renderLikesYou();
     }
 
@@ -506,10 +523,10 @@ function makeChoice(action) {
 }
 
 // ============================================================================
-// 6. MATCHEK ÉS MODAL
+// 6. MATCHEK ÉS MODAL (ID ALAPÚ)
 // ============================================================================
 function registerMatch(prof, isSuperLike = false) {
-    const id = String(prof.id || `${prof.name}_${Date.now()}`);
+    const id = getProfId(prof);
     if (state.matches.some(m => m.id === id)) return;
 
     state.matches.unshift({
@@ -519,6 +536,9 @@ function registerMatch(prof, isSuperLike = false) {
         messages: [],
         userMsgCount: 0,
         status: "active",
+        hasDate: false,
+        dateCompleted: false,
+        dateResult: null,
         dateScenarioIndex: null,
         showSeen: false
     });
@@ -557,9 +577,9 @@ function renderMatchesList() {
 
         let tagHtml = "";
         if (m.isSuperLike && m.status === "active") tagHtml = `<span class="status-tag">★</span>`;
-        if (m.status === "date") tagHtml = `<span class="status-tag date">Randi 🎉</span>`;
+        if (m.hasDate && m.status !== "blocked") tagHtml = `<span class="status-tag date">Randi 🎉</span>`;
         if (m.status === "blocked") tagHtml = `<span class="status-tag blocked">Tiltva</span>`;
-        if (m.status === "finished") tagHtml = `<span class="status-tag finished">Vége</span>`;
+        if (m.status === "finished" && !m.hasDate) tagHtml = `<span class="status-tag finished">Vége</span>`;
 
         return `
             <div class="${rowClass}" data-match-id="${escapeHTML(m.id)}">
@@ -639,6 +659,17 @@ function renderMessages(match) {
         return `<div class="msg ${cls}">${escapeHTML(msg.text)}</div>`;
     }).join("");
 
+    // Ha megvan a randi (és még nincs lejátszva, illetve nincs letiltva), megjelenik az Indulás randira gomb
+    if (match.hasDate && !match.dateCompleted && match.status !== "blocked") {
+        html += `
+            <div style="text-align: center; margin: 12px 0;">
+                <button class="primary-btn btn-start-date" data-date-match="${escapeHTML(match.id)}" style="background: linear-gradient(135deg, #ec4899, #8b5cf6); border: none; padding: 12px 24px; font-weight: 700; box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);">
+                    🎉 Indulás randira
+                </button>
+            </div>
+        `;
+    }
+
     const lastMsg = match.messages[match.messages.length - 1];
     if (lastMsg && lastMsg.sender === "user" && match.showSeen) {
         html += `<div class="msg-seen">✓✓ Látta</div>`;
@@ -646,6 +677,17 @@ function renderMessages(match) {
 
     box.innerHTML = html;
     box.scrollTop = box.scrollHeight;
+
+    const dateBtn = box.querySelector(".btn-start-date");
+    if (dateBtn) {
+        dateBtn.addEventListener("click", () => {
+            if (typeof startVisualNovelDate === "function") {
+                startVisualNovelDate(match.id);
+            } else {
+                alert("Hiba: A vn.js fájl nincs betöltve!");
+            }
+        });
+    }
 }
 
 async function sendMessage() {
@@ -684,48 +726,60 @@ async function sendMessage() {
         }
     }, 900);
 
-    const result = await generateGeminiReply(match);
+    try {
+        const timeoutPromise = new Promise(resolve =>
+            setTimeout(() => resolve(buildFallbackObject(
+                match.prof.subject || "közgazdaságtan",
+                match,
+                match.userMsgCount === 5 && match.status === "active",
+                match.dateScenarioIndex !== null ? DATE_SCENARIOS[match.dateScenarioIndex] : null
+            )), 12000)
+        );
 
-    const elapsed = Date.now() - startTime;
-    if (elapsed < MIN_TYPING_DELAY_MS) {
-        await sleep(MIN_TYPING_DELAY_MS - elapsed);
-    }
+        const result = await Promise.race([generateGeminiReply(match), timeoutPromise]);
 
-    clearTimeout(seenTimer);
-    match.showSeen = false;
-    dom["typing-indicator"].style.display = "none";
-    match.messages.push({ sender: "ai", text: result.text });
+        const elapsed = Date.now() - startTime;
+        if (elapsed < MIN_TYPING_DELAY_MS) {
+            await sleep(MIN_TYPING_DELAY_MS - elapsed);
+        }
 
-    if (result.outcome === "blocked") {
-        match.status = "blocked";
-        const randomBlockFn = BLOCK_REASONS[Math.floor(Math.random() * BLOCK_REASONS.length)];
-        match.messages.push({
-            sender: "system",
-            isBlocked: true,
-            text: randomBlockFn(fn)
-        });
-    } else if (match.userMsgCount === 5 && match.status === "active") {
-        match.status = "date";
-        match.messages.push({
-            sender: "system",
-            text: DATE_SCENARIOS[match.dateScenarioIndex].banner(fn)
-        });
-    }
+        match.messages.push({ sender: "ai", text: result.text });
 
-    if (match.userMsgCount >= 7 && match.status !== "blocked") {
-        match.status = "finished";
-        match.messages.push({
-            sender: "system",
-            text: `🔒 Elértétek a beszélgetési limitet (7 üzenet). A chat lezárult!`
-        });
-    }
+        if (result.outcome === "blocked") {
+            match.status = "blocked";
+            const randomBlockFn = BLOCK_REASONS[Math.floor(Math.random() * BLOCK_REASONS.length)];
+            match.messages.push({
+                sender: "system",
+                isBlocked: true,
+                text: randomBlockFn(fn)
+            });
+        } else if (match.userMsgCount === 5 && match.status === "active") {
+            match.status = "date";
+            match.hasDate = true;
+            match.messages.push({
+                sender: "system",
+                text: DATE_SCENARIOS[match.dateScenarioIndex].banner(fn)
+            });
+        }
 
-    state.isSending = false;
+        if (match.userMsgCount >= 7 && match.status !== "blocked") {
+            match.status = "finished";
+            match.messages.push({
+                sender: "system",
+                text: `🔒 Elértétek a beszélgetési limitet (7 üzenet). A chat lezárult!`
+            });
+        }
+    } finally {
+        clearTimeout(seenTimer);
+        match.showSeen = false;
+        dom["typing-indicator"].style.display = "none";
+        state.isSending = false;
 
-    if (state.activeMatchId === match.id) {
-        renderMessages(match);
-        syncInputState(match);
-        if (!dom["chat-input"].disabled) dom["chat-input"].focus();
+        if (state.activeMatchId === match.id) {
+            renderMessages(match);
+            syncInputState(match);
+            if (!dom["chat-input"].disabled) dom["chat-input"].focus();
+        }
     }
 }
 
@@ -739,12 +793,32 @@ async function generateGeminiReply(m) {
     const isDecisionTurn = m.userMsgCount === 5 && m.status === "active";
 
     let directive = "";
+    const farewellNote = m.userMsgCount >= 7
+        ? " FONTOS: Ez az utolsó üzeneted, a válasz végén köszönj is el, mert indulsz órát tartani!"
+        : "";
+
     if (isDecisionTurn && chosenDate) {
         directive = `DÖNTÉSI KÖR: Értékeld a partner eddigi stílusát!
 - Ha sértő, trágár, rasszista vagy bunkó volt, kezdd a válaszodat pontosan ezzel a címkével: [TILT] majd 1 mondatban küldd el és tiltsd le!
-- Ha kedves, szellemes vagy rendes volt, kezdd a válaszodat pontosan ezzel a címkével: [RANDI] majd hívd el randira ide: ${chosenDate.placeSummary} (1-2 laza mondatban)!`;
-    } else if (m.status === "date" && chosenDate) {
-        directive = `KONTEXTUS: Már elhívtad randira (${chosenDate.placeSummary}). Erre reagálj, ne találj ki új helyszínt.`;
+- Ha kedves, szellemes vagy rendes volt, kezdd a válaszodat pontosan ezzel a címkével: [RANDI] majd 1-2 laza mondatban teljesítsd ezt: ${chosenDate.prompt} 
+(Ha a partner már javasolt egy másik helyszínt, röviden reagálhatsz arra is, miközben erre a helyszínre hívod el.)`;
+    } else if (m.dateCompleted && m.dateResult && chosenDate) {
+        let moodHint = "";
+        if (m.dateResult.tier === "good") {
+            moodHint = "Szuperül sikerült a randi, nagyon bejött neked a partner, flörtölj vele lelkesen!";
+        } else if (m.dateResult.tier === "neutral") {
+            moodHint = "Kellemes, haveri hangulatú volt a randi, de még nem volt meg az igazi szikra – legyél kedves, de kicsit visszafogottabb.";
+        } else {
+            moodHint = "Eléggé kínosan sikerült a randi, csalódott vagy picit fagyos vagy emiatt.";
+        }
+
+        directive = `KONTEXTUS: MÁR TÚL VAGYTOK A RANDIN!
+- Helyszín: ${chosenDate.title} (${chosenDate.placeSummary}).
+- Eredmény: ${m.dateResult.vibe}% (${m.dateResult.title} – "${m.dateResult.text}").
+- Hangulatod: ${moodHint}
+Reagálj arra, hogy már megtörtént a randi, és ne úgy beszélj róla, mintha még csak ezután lenne!${farewellNote}`;
+    } else if (m.hasDate && chosenDate) {
+        directive = `KONTEXTUS: Már megbeszéltétek a randit (${chosenDate.placeSummary}), de még nem történt meg. Erre reagálj, ne találj ki új helyszínt.${farewellNote}`;
     } else if (m.userMsgCount >= 7) {
         directive = "FELADAT MOST: Köszönj el kedvesen 1-2 mondatban, mert most indulsz órát tartani.";
     } else {
@@ -754,9 +828,10 @@ async function generateGeminiReply(m) {
     const systemPrompt = `Te ${fn} vagy, a BGE PSZK egyik oktatója (szakterületed: ${subj}). Egy Tinder-szerű appon csetelsz egy hallgatóval.
 SZABÁLYOK:
 1. Választékos, természetes magyarsággal, magabiztos, szellemes és flörtölős felnőttként írj.
-2. Csak ritkán utalj a tantárgyadra (${subj}), inkább hétköznapi dolgokról vagy a BGE-s életről beszélgess.
+2. Csak ritkán utalj a tantárgyadra (${subj}), inkább hétköznapi dolgokról, zenéről, sorozatokról vagy a BGE-s életről beszélgess.
 3. Mindig teljes, lezárt mondatokkal válaszolj, MAXIMUM 1-2 rövid mondatban!
-4. Soha ne írj aláírást vagy zárójeles megjegyzést a válasz végére!
+4. Ne vidd túlzásba a "kávé", "kávézás" vagy "kávézó" szavak említését!
+5. Soha ne írj aláírást vagy zárójeles megjegyzést a válasz végére!
 ${directive}`;
 
     const recentChat = m.messages
@@ -785,8 +860,8 @@ ${directive}`;
                     { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
                 ],
                 generationConfig: {
-                    maxOutputTokens: 1000,
-                    temperature: 0.7,
+                    maxOutputTokens: 350,
+                    temperature: 0.95,
                     thinkingConfig: { thinkingLevel: "minimal" }
                 }
             })
@@ -846,7 +921,7 @@ function buildFallbackObject(subj, m, isDecisionTurn, chosenDate) {
         };
     }
     const casualFallbacks = [
-        `Ezt még átgondolom a következő kávém mellett... 😉`,
+        `Ezen még elgondolkodom a következő előadásomig... 😉`,
         `Hm, határozottan van benned fantázia! Mesélj még.`,
         `Na, erre most nem számítottam! 😄`,
         `Látom, nem csak a kreditjeidre hajtasz. 😉`
