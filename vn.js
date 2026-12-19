@@ -355,46 +355,12 @@ function triggerSpriteReaction(delta) {
         if (vnView) vnView.classList.remove("vn-screen-shake");
     }, 1600);
 }
-
 // ============================================================================
 // 4. AI FORGATÓKÖNYV GENERÁLÁS + VÉSZTARTALÉK
 // ============================================================================
 async function fetchVnScript(match, scenario) {
     const fn = getFirstName(match.prof.name);
     const subj = match.prof.subject || "közgazdaságtan";
-
-    const prompt = `Írj egy pontosan 3 jelenetes, szórakoztató, flörtölős, könnyed Visual Novel randi-forgatókönyvet magyarul!
-SZEREPLŐK:
-- Oktató: ${fn} (a BGE PSZK egyik oktatója; háttérinfóként a szakterülete: ${subj}, de most NEM előadáson van!).
-- Partner: egy egyetemista hallgató.
-- Helyszín: ${scenario.title} (${scenario.placeSummary}).
-
-SZIGORÚ SZABÁLYOK:
-1. TILOS A SZAKMÁZÁS! ${fn} NE beszéljen a tantárgyáról (${subj}), ne hozzon szakmai példákat, szakkifejezéseket vagy tananyagot a randira! Legfeljebb 1 apró, vicces félmondatos utalás lehet az egész randi alatt, de a fókusz a valódi ismerkedésen, flörtölésen, humorn, zenén, kaján/pián, filmeken vagy a helyszín hangulatán legyen.
-2. ${fn} viselkedjen úgy, mint egy laza, sármos/bájos, humoros felnőtt egy igazi randin, aki élvezi a társaságot.
-3. A "scenes" tömbben PONTOSAN 3 jelenet legyen!
-4. Minden jelenetben 3 válaszopció legyen: egy bevállalós/flörtölős (+20 vibeDelta), egy humoros/laza (+5 vibeDelta), és egy kínos/bénább (-15 vibeDelta).
-5. Ne legyen benne klisés "kávézás" szöveg, ha nem kávézóban vannak.
-
-Válaszolj KIZÁRÓLAG érvényes JSON formátumban (semmi más szöveget ne írj köré), pontosan ezzel a szerkezettel:
-{
-  "scenes": [
-    {
-      "narration": "1 mondatos környezetleírás",
-      "dialogue": "Az oktató 1-2 mondatos nyitószövege",
-      "choices": [
-        { "text": "1. opció", "vibeDelta": 20, "reaction": "Oktató 1 mondatos reakciója" },
-        { "text": "2. opció", "vibeDelta": 5, "reaction": "Oktató 1 mondatos reakciója" },
-        { "text": "3. opció", "vibeDelta": -15, "reaction": "Oktató 1 mondatos reakciója" }
-      ]
-    }
-  ],
-  "endings": {
-    "good": { "title": "Tökéletes kémia", "text": "1-2 mondatos vicces lezárás" },
-    "neutral": { "title": "Haveri zóna", "text": "1-2 mondatos vicces lezárás" },
-    "bad": { "title": "Kínos búcsú", "text": "1-2 mondatos vicces lezárás" }
-  }
-}`;
 
     if (!WORKER_URL || WORKER_URL.includes("felhasznaloneved")) {
         return buildFallbackVnScript(fn, subj, scenario);
@@ -405,18 +371,10 @@ Válaszolj KIZÁRÓLAG érvényes JSON formátumban (semmi más szöveget ne ír
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                contents: [{ role: "user", parts: [{ text: prompt }] }],
-                safetySettings: [
-                    { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-                ],
-                generationConfig: {
-                    maxOutputTokens: 2500,
-                    temperature: 0.9,
-                    thinkingConfig: { thinkingLevel: "minimal" }
-                }
+                type: "vn",
+                profName: fn,
+                profSubject: subj,
+                dateScenarioIndex: match.dateScenarioIndex || 0
             })
         });
 

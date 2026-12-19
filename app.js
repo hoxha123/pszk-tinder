@@ -20,64 +20,48 @@ const DATE_SCENARIOS = [
     {
         title: "Zugló Gyöngye",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_zuglo.jpg') center/cover no-repeat, radial-gradient(circle at top, #78350f, #1c1917)",
-        placeSummary: "meghívtad egy sörre a BGE PSZK melletti hangulatos, kerthelyiséges kis egyetemi sörözőbe, a Zugló Gyöngyébe",
-        prompt: "Hívd el a beszélgetőpartneredet egy sörre vagy fröccsre a Zugló Gyöngyébe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} meghívott a Zugló Gyöngyébe! 🍻`,
         fallback: () => `Tudod mit? Szimpatikus vagy! Ugorjunk be egy italra a Zugló Gyöngyébe! 🍻`
     },
     {
         title: "Örs vezér téri IKEA",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_ikea.jpg') center/cover no-repeat, radial-gradient(circle at top, #1d4ed8, #1e293b)",
-        placeSummary: "elhívtad az Örs vezér téri IKEA-ba svéd húsgolyózni",
-        prompt: "Hívd el az Örs vezér téri IKEA-ba svéd húsgolyózni!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott az Örs vezér téri IKEA-ba! 🛋️`,
         fallback: () => `Mit szólnál egy IKEA-randihoz az Örsön? A svéd húsgolyóra a vendégem vagy! 🛋️`
     },
     {
         title: "Aréna Pláza Mozi",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_arena.jpg') center/cover no-repeat, radial-gradient(circle at top, #7f1d1d, #09090b)",
-        placeSummary: "elhívtad egy esti mozizásra az Aréna Plázába",
-        prompt: "Hívd el egy esti mozizásra az Aréna Plázába!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott mozizni az Aréna Plázába! 🎬`,
         fallback: () => `Bejössz nekem! Mit szólnál egy esti mozihoz az Aréna Plázában? 🎬`
     },
     {
         title: "Üres V. előadó",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_eloado.jpg') center/cover no-repeat, radial-gradient(circle at top, #312e81, #0f172a)",
-        placeSummary: "randira hívtad az üres V. előadóba az utolsó óra után",
-        prompt: "Hívd el egy privát randira az üres V. előadóba az utolsó óra után!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} randira hívott az V. előadóba! 🏛️`,
         fallback: () => `Ha kiürült az V. előadó az utolsó óra után, maradj ott... van mit megbeszélnünk! 😉`
     },
     {
         title: "BGE Konditerem",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_kondi.jpg') center/cover no-repeat, radial-gradient(circle at top, #065f46, #0f172a)",
-        placeSummary: "elhívtad egy közös edzésre a BGE konditerembe",
-        prompt: "Hívd el egy közös edzésre a BGE konditerembe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott közösen edzeni a BGE konditerembe! 💪`,
         fallback: () => `Látom, formában vagy! Mit szólnál egy közös edzéshez a BGE konditeremben? 💪`
     }, 
     {
         title: "BGE Ebédlő",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_ebedlo.jpg') center/cover no-repeat, radial-gradient(circle at top, #9a3412, #1c1917)",
-        placeSummary: "meghívtad egy jó ebédre a BGE ebédlőbe",
-        prompt: "Hívd meg egy ebédre a BGE ebédlőbe!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} meghívott ebédelni a BGE ebédlőbe! 🍽️`,
         fallback: () => `Holnap délben a vendégem vagy egy jó menüre a BGE ebédlőben! 🍽️`
     },
     {
         title: "BGE Könyvtár hátsó sor",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_konyvtar.jpg') center/cover no-repeat, radial-gradient(circle at top, #4c1d95, #0f172a)",
-        placeSummary: "elhívtad a BGE könyvtár hátsó polcaihoz közösen tanulni és flörtölni",
-        prompt: "Hívd el a BGE könyvtár hátsó polcaihoz 'közösen tanulni'!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott a BGE könyvtár hátsó polcaihoz! 📚`,
         fallback: () => `Találkozzunk a BGE könyvtár leghátsó polcsoránál... ígérem, nem csak tanulni fogunk! 📚`
     },
     {
         title: "BGE Büfé",
         bgStyle: "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url('pics/bg_bufe.jpg') center/cover no-repeat, radial-gradient(circle at top, #3f6212, #18181b)",
-        placeSummary: "elhívtad egy gyors harapnivalóra és üdítőre a BGE büfébe két óra között",
-        prompt: "Hívd el egy melegszendvicsre és üdítőre a BGE büfébe két óra között!",
         banner: (fn) => `🎉 RANDI MEGBESZÉLVE! ${fn} elhívott a BGE büfébe! 🥪`,
         fallback: () => `Szimpatikus vagy! Ugorjunk le a BGE büfébe két óra között egy gyors szendvicsre! 🥪`
     }
@@ -782,69 +766,14 @@ async function sendMessage() {
         }
     }
 }
-
 // ============================================================================
-// 8. CLOUDFLARE WORKER / GEMINI API HÍVÁS
+// 8. CLOUDFLARE WORKER / GEMINI API HÍVÁS 
 // ============================================================================
 async function generateGeminiReply(m) {
     const fn = getFirstName(m.prof.name);
     const subj = m.prof.subject || "közgazdaságtan";
     const chosenDate = m.dateScenarioIndex !== null ? DATE_SCENARIOS[m.dateScenarioIndex] : null;
     const isDecisionTurn = m.userMsgCount === 5 && m.status === "active";
-
-    let directive = "";
-    const farewellNote = m.userMsgCount >= 7
-        ? " FONTOS: Ez az utolsó üzeneted, a válasz végén köszönj is el, mert indulsz órát tartani!"
-        : "";
-
-    if (isDecisionTurn && chosenDate) {
-        directive = `DÖNTÉSI KÖR: Értékeld a partner eddigi stílusát!
-- Ha sértő, trágár, rasszista vagy bunkó volt, kezdd a válaszodat pontosan ezzel a címkével: [TILT] majd 1 mondatban küldd el és tiltsd le!
-- Ha kedves, szellemes vagy rendes volt, kezdd a válaszodat pontosan ezzel a címkével: [RANDI] majd 1-2 laza mondatban teljesítsd ezt: ${chosenDate.prompt} 
-(Ha a partner már javasolt egy másik helyszínt, röviden reagálhatsz arra is, miközben erre a helyszínre hívod el.)`;
-    } else if (m.dateCompleted && m.dateResult && chosenDate) {
-        let moodHint = "";
-        if (m.dateResult.tier === "good") {
-            moodHint = "Szuperül sikerült a randi, nagyon bejött neked a partner, flörtölj vele lelkesen!";
-        } else if (m.dateResult.tier === "neutral") {
-            moodHint = "Kellemes, haveri hangulatú volt a randi, de NEM volt meg az igazi szikra – legyél kedves, de tartsd a távolságot, és NE flörtölj vele!";
-        } else {
-            moodHint = "KATASZTROFÁLISAN ÉS KÍNOSAN SIKERÜLT A RANDI! Csalódott, kiábrándult és távolságtartó vagy. Egyáltalán NE flörtölj és NE dicsérd a randit – nyugodtan tedd szóvá, hogy mennyire kellemetlen vagy félresikerült volt a találkozó!";
-        }
-
-        directive = `KONTEXTUS: MÁR TÚL VAGYTOK A RANDIN!
-- Helyszín: ${chosenDate.title} (${chosenDate.placeSummary}).
-- Eredmény: ${m.dateResult.vibe}% (${m.dateResult.title} – "${m.dateResult.text}").
-- Hangulatod: ${moodHint}
-Reagálj arra, hogy már megtörtént a randi, és pontosan a fenti hangulatodnak megfelelően viselkedj!${farewellNote}`;
-    } else if (m.hasDate && chosenDate) {
-        directive = `KONTEXTUS: Már megbeszéltétek a randit (${chosenDate.placeSummary}), de még nem történt meg. Erre reagálj, ne találj ki új helyszínt.${farewellNote}`;
-    } else if (m.userMsgCount >= 7) {
-        directive = "FELADAT MOST: Köszönj el kedvesen 1-2 mondatban, mert most indulsz órát tartani.";
-    } else {
-        directive = "Ha a partner sértő, trágár vagy rasszista, kezdd a választ a [TILT] címkével és csípősen utasítsd el 1 mondatban!";
-    }
-
-    const toneRule = (m.dateCompleted && m.dateResult?.tier === "bad")
-        ? "1. Választékos, természetes magyarsággal, de a balul elsült randi miatt kissé kiábrándult, hűvös és ironikus hangnemben írj."
-        : "1. Választékos, természetes magyarsággal, magabiztos, szellemes és flörtölős felnőttként írj.";
-
-    const systemPrompt = `Te ${fn} vagy, a BGE PSZK egyik oktatója (szakterületed: ${subj}). Egy Tinder-szerű appon csetelsz egy hallgatóval.
-SZABÁLYOK:
-${toneRule}
-2. Csak ritkán utalj a tantárgyadra (${subj}), inkább hétköznapi dolgokról, zenéről, sorozatokról vagy a BGE-s életről beszélgess.
-3. Mindig teljes, lezárt mondatokkal válaszolj, MAXIMUM 1-2 rövid mondatban!
-4. Ne vidd túlzásba a "kávé", "kávézás" vagy "kávézó" szavak említését!
-5. Soha ne írj aláírást vagy zárójeles megjegyzést a válasz végére!
-${directive}`;
-
-    const recentChat = m.messages
-        .filter(msg => msg.sender === "user" || msg.sender === "ai")
-        .slice(-6)
-        .map(msg => ({
-            role: msg.sender === "user" ? "user" : "model",
-            parts: [{ text: msg.text }]
-        }));
 
     if (!WORKER_URL || WORKER_URL.includes("felhasznaloneved")) {
         return buildFallbackObject(subj, m, isDecisionTurn, chosenDate);
@@ -855,19 +784,18 @@ ${directive}`;
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: recentChat,
-                safetySettings: [
-                    { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-                ],
-                generationConfig: {
-                    maxOutputTokens: 350,
-                    temperature: 0.95,
-                    thinkingConfig: { thinkingLevel: "minimal" }
-                }
+                type: "chat",
+                profName: fn,
+                profSubject: subj,
+                userMsgCount: m.userMsgCount,
+                status: m.status,
+                hasDate: m.hasDate,
+                dateCompleted: m.dateCompleted,
+                dateScenarioIndex: m.dateScenarioIndex,
+                dateResult: m.dateResult,
+                messages: m.messages
+                    .filter(msg => msg.sender === "user" || msg.sender === "ai")
+                    .slice(-6)
             })
         });
 
