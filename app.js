@@ -801,7 +801,11 @@ ${directive}`;
             return buildFallbackObject(subj, m, isDecisionTurn, chosenDate);
         }
 
-        let raw = candidate?.content?.parts?.[0]?.text?.trim() || "";
+        let raw = (candidate?.content?.parts || [])
+            .filter(p => typeof p.text === "string" && !p.thought)
+            .map(p => p.text)
+            .join("")
+            .trim();
         let outcome = isDecisionTurn ? "date" : "continue";
 
         if (/\[TILT\]/i.test(raw)) {
